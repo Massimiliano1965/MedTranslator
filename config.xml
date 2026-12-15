@@ -29,6 +29,9 @@
             <queries>
                 <intent><action android:name="android.speech.RecognitionService" /></intent>
                 <intent><action android:name="android.speech.action.RECOGNIZE_SPEECH" /></intent>
+                <!-- Plancia «Le mie app» -->
+                <package android:name="it.turnup.app" />
+                <package android:name="it.menumensa.app" />
             </queries>
         </config-file>
         <!-- Icona: adattiva (sfondo sfumato + disegno) per Android 8+, classica per i telefoni più vecchi -->
