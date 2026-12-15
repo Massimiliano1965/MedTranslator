@@ -5,6 +5,7 @@
    Tasto «App»: apre l'app se è installata, altrimenti scarica l'APK (apk). Tasto «Web»: apre la pagina web (web). */
 (function () {
   'use strict';
+  var VISIBILE = false;                                    // pulsante nascosto (idea tenuta per dopo): metti true per riaccenderlo
   var SELF = 'medtranslator';                                   // turnup | mensa | medtranslator | cucina
   var POS = { right: '10px', top: 'calc(10px + env(safe-area-inset-top, 0px))' };                                       // posizione del pulsante (px dal bordo)
   var APPS = [   // l'ordine qui è l'ordine nel foglio: TurnUp per prima (principale)
@@ -147,7 +148,7 @@
     document.removeEventListener('backbutton', indietro, true);
   }
 
-  function mostraONo() { if (els.btn) els.btn.style.display = nascosta() ? 'none' : 'flex'; }
+  function mostraONo() { if (els.btn) els.btn.style.display = (!VISIBILE || nascosta()) ? 'none' : 'flex'; }
 
   function parti() {
     if (!document.body) return setTimeout(parti, 50);
