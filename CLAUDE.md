@@ -24,7 +24,7 @@ Fai SOLO quello che Massi chiede. Qualsiasi altra cosa va PRIMA proposta e fatta
 
 ## Lingue
 Ordine delle lingue (colonne delle frasi): it, en, es, fr, ar, zh, ja, ur, ro, sq, pa, uk, ru, bn, fil, ti (16 lingue).
-- TIGRINO (`TIGRINO`, id `ti`): solo lingua del paziente, solo frasi di prima necessità; le frasi senza traduzione restano nascoste (`haLingua`), niente voce (`muta`). Traduzioni DA CONTROLLARE con un madrelingua.
+- TIGRINO (`TIGRINO`, id `ti`): solo lingua del paziente, solo frasi di prima necessità; le frasi senza traduzione restano nascoste (`haLingua`), audio già pronti in `www/audio-ti.js` (`clip`; voce artificiale). Traduzioni DA CONTROLLARE con un madrelingua.
 - Le prime 7 sono scritte dentro ogni frase (`FRASI`); urdu, romeno, albanese, punjabi (gurmukhi), ucraino e russo
   stanno nei dizionari `URDU`/`ROMENO`/`ALBANESE`/`PUNJABI`/`UCRAINO`/`RUSSO`/`BENGALESE`/`TAGALOG` (chiave = frase italiana)
   e vengono aggiunte in fondo alle frasi. Le frasi aggiunte dopo (`FRASI_NUOVE`) hanno già tutte le 15 colonne.

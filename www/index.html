@@ -61,7 +61,6 @@
     background: var(--sfondo); color: var(--testo);
     font-family: -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Noto Sans Arabic", "Noto Sans SC", "Noto Sans Ethiopic", sans-serif;
   }
-  .senza-voce .ascolta-mini, .senza-voce #grande .ascolta { display: none; }
   body {
     font-size: 18px; line-height: 1.4; -webkit-tap-highlight-color: transparent;
   }
@@ -636,6 +635,7 @@
   <div id="g-seguiti"></div>
 </div>
 
+<script src="audio-ti.js" async></script>
 <script src="lib/Sortable.min.js"></script>
 <script src="cordova.js"></script>
 <script>if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }</script>
@@ -655,8 +655,8 @@
     { id: 'ru', nome: 'Русский', voce: 'ru-RU' },
     { id: 'bn', nome: 'বাংলা', voce: 'bn-BD' },
     { id: 'fil', nome: 'Tagalog', voce: 'fil-PH' },
-    // muta: Android non ha la voce; soloPaziente: non è tra le lingue dell'operatore (l'app non è tradotta in tigrino)
-    { id: 'ti', nome: 'ትግርኛ', voce: 'ti-ER', muta: true, soloPaziente: true }
+    // clip: i telefoni non hanno la voce, quindi si usano gli audio già pronti in audio-ti.js; soloPaziente: non è tra le lingue dell'operatore (l'app non è tradotta in tigrino)
+    { id: 'ti', nome: 'ትግርኛ', voce: 'ti-ER', clip: true, soloPaziente: true }
   ];
   // Tutte le 15 lingue: la posizione è la colonna nelle frasi (0 = italiano).
   // L'operatore sceglie la sua; il paziente una qualsiasi delle altre.
@@ -2979,7 +2979,7 @@
 
   function disegna() {
     traduciUI();
-    document.body.classList.toggle('senza-voce', !!info().muta);
+    fermaClip();
     // Lingue
     // Solo le lingue dei pazienti scelte (se non ce n'è nessuna, tutte)
     viste.lingue = ordinaSecondo(TUTTE.map(function (l, i) { return i; }).filter(function (i) { return i !== op && (!pazienti.length || pazienti.indexOf(i) !== -1); }), ordLingue);
@@ -3542,6 +3542,7 @@
 
   function chiudi() {
     document.getElementById('grande').classList.remove('aperto');
+    fermaClip();
     if ('speechSynthesis' in window) speechSynthesis.cancel();
     if (window.TTS && window.TTS.stop) { try { window.TTS.stop(); } catch (e) {} }
     aperta = null;
@@ -3550,8 +3551,18 @@
   function parla() {
     if (aperta) parlaTesto(aperta.t[aperta.tipo === 'tabella' ? lingua : lingua]);
   }
+  // Audio già pronti (tigrino): chiave = la scritta che compare a schermo.
+  var clip = null;
+  function fermaClip() { if (clip) { clip.pause(); clip = null; } }
+  function suonaClip(testo) {
+    fermaClip();
+    var d = window.AUDIO_TI && window.AUDIO_TI[testo];
+    if (!d) return;
+    clip = new Audio('data:audio/mpeg;base64,' + d);
+    var p = clip.play(); if (p && p.catch) p.catch(function () {});
+  }
   function parlaTesto(testo) {
-    if (info().muta) return;   // nessuna voce per questa lingua: si mostra la scritta e si legge la pronuncia
+    if (info().clip) { suonaClip(testo); return; }   // audio già pronti dentro l'app
     // Nell'app Android la voce passa dal plugin TTS (la voce del telefono);
     // nel browser si usa speechSynthesis.
     if (window.TTS && window.TTS.speak) {
