@@ -9,8 +9,8 @@ Frasi pronte per comunicare con i pazienti (infermieri, OSS, operatori alberghie
 
 ## Cosa fa
 
-- **15 lingue**: italiano, inglese, spagnolo, francese, arabo, cinese, giapponese, urdu, romeno,
-  albanese, punjabi, ucraino, russo, bengalese, tagalog.
+- **16 lingue**: italiano, inglese, spagnolo, francese, arabo, cinese, giapponese, urdu, romeno,
+  albanese, punjabi, ucraino, russo, bengalese, tagalog, tigrino (solo lingua del paziente, frasi di prima necessità, senza voce).
 - **Lingua dell'operatore**: tutta l'app (frasi, bottoni, argomenti, spiegazioni) nella lingua di chi assiste.
 - **Frasi per ruolo**: ogni lavoro vede le sue; la ricerca e gli "Altri ruoli" mostrano anche quelle degli altri.
 - **Il paziente risponde toccando**: Sì/No, scala del dolore 0-10, risposte con figure, tabella a immagini

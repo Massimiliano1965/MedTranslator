@@ -1,6 +1,6 @@
 /* MedTranslator — © 2026 Massimiliano Previtali. Tutti i diritti riservati.
    Versione web: funziona anche senza internet. La pagina principale si chiede prima alla rete (così gli aggiornamenti arrivano), il resto prima dalla memoria. */
-var CACHE = 'medtranslator-web-1';
+var CACHE = 'medtranslator-web-2';
 self.addEventListener('install', function (e) { self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (n) { return n !== CACHE; }).map(function (n) { return caches.delete(n); })); }).then(function () { return self.clients.claim(); }));
