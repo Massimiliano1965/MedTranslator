@@ -635,10 +635,10 @@
   <div id="g-seguiti"></div>
 </div>
 
-<script src="audio-ti.js" async></script>
 <script src="lib/Sortable.min.js"></script>
 <script src="cordova.js"></script>
-<script>if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }</script>
+<!-- L'audio del tigrino si mette da parte senza aprirlo: nella versione web serve anche senza internet -->
+<script>if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }).then(function () { return caches.match('audio-ti.js'); }).then(function (c) { if (!c) return caches.open('medtranslator-web-3').then(function (m) { return m.add('audio-ti.js'); }); }).catch(function () {}); }); }</script>
 <script>
   var LINGUE = [
     { id: 'en', nome: 'English', voce: 'en-GB' },
@@ -2984,6 +2984,7 @@
     // Solo le lingue dei pazienti scelte (se non ce n'è nessuna, tutte)
     viste.lingue = ordinaSecondo(TUTTE.map(function (l, i) { return i; }).filter(function (i) { return i !== op && (!pazienti.length || pazienti.indexOf(i) !== -1); }), ordLingue);
     if (viste.lingue.length && viste.lingue.indexOf(lingua) === -1) lingua = viste.lingue[0];
+    if (info().clip) caricaAudio();
     document.getElementById('lingue').innerHTML = viste.lingue.map(function (n, k) {
       var l = TUTTE[n];
       return chip('lingue', k, '<button type="button" class="' + (n === lingua ? 'attiva' : '') + '"' + attrOp() + ' onclick="scegliLingua(' + n + ')">' + NOMI_OP[op][n] + '</button>');
@@ -3553,10 +3554,21 @@
   }
   // Audio già pronti (tigrino): chiave = la scritta che compare a schermo.
   var clip = null;
-  function fermaClip() { if (clip) { clip.pause(); clip = null; } }
+  // Il file degli audio (1,1 MB) si carica solo quando si sceglie il tigrino, non a ogni apertura.
+  var audioInArrivo = false, clipInAttesa = null;   // clipInAttesa: frase toccata prima che il file fosse pronto
+  function caricaAudio() {
+    if (window.AUDIO_TI || audioInArrivo) return;
+    audioInArrivo = true;
+    var s = document.createElement('script'); s.src = 'audio-ti.js';
+    s.onload = function () { audioInArrivo = false; var t = clipInAttesa; clipInAttesa = null; if (t && info().clip) suonaClip(t); };
+    s.onerror = function () { audioInArrivo = false; clipInAttesa = null; s.remove(); };   // si riprova al prossimo tocco
+    document.head.appendChild(s);
+  }
+  function fermaClip() { clipInAttesa = null; if (clip) { clip.pause(); clip = null; } }
   function suonaClip(testo) {
     fermaClip();
-    var d = window.AUDIO_TI && window.AUDIO_TI[testo];
+    if (!window.AUDIO_TI) { clipInAttesa = testo; caricaAudio(); return; }
+    var d = window.AUDIO_TI[testo];
     if (!d) return;
     clip = new Audio('data:audio/mpeg;base64,' + d);
     var p = clip.play(); if (p && p.catch) p.catch(function () {});
